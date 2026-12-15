@@ -5,6 +5,7 @@ import { todayKey } from "@/lib/dayKey";
 import { INTERESTS, type InterestId } from "@/lib/interests";
 import type { Profile } from "@/lib/types";
 import { useI18n } from "@/lib/useI18n";
+import { DatePicker } from "./DatePicker";
 import { MIN_BIRTH_DATE, validateProfile, type ProfileErrors } from "@/lib/validation";
 
 type Props = {
@@ -68,16 +69,18 @@ export function ProfileForm({ initial, submitLabel, onSubmit, onCancel }: Props)
         <label htmlFor={dateId} className="text-sm font-semibold">
           {t.form.birthDate}
         </label>
-        <input
+        <DatePicker
           id={dateId}
-          type="date"
-          className="input"
+          variant="field"
+          startInYears
+          label={t.form.birthDate}
+          placeholder={t.picker.chooseDate}
           value={birthDate}
           min={MIN_BIRTH_DATE}
           max={todayKey()}
-          aria-invalid={Boolean(errors.birthDate)}
-          aria-describedby={errors.birthDate ? `${dateId}-error` : undefined}
-          onChange={(event) => setBirthDate(event.target.value)}
+          invalid={Boolean(errors.birthDate)}
+          describedBy={errors.birthDate ? `${dateId}-error` : undefined}
+          onChange={setBirthDate}
         />
         {errors.birthDate ? (
           <p id={`${dateId}-error`} role="alert" className="text-sm font-semibold text-[#ff8a92]">

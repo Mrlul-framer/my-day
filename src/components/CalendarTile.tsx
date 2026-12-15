@@ -81,7 +81,7 @@ export function CalendarTile({ day, today, birthDate, onSelect }: Props) {
               onClick={() => onSelect(cell)}
             >
               <span>{date.getDate()}</span>
-              <span className="flex h-1.5 gap-0.5" aria-hidden="true">
+              <span className="cal-dots" aria-hidden="true">
                 {Array.from({ length: Math.min(doneCount, 3) }).map((_, index) => (
                   <span key={index} className="h-1.5 w-1.5 rounded-full bg-current" />
                 ))}

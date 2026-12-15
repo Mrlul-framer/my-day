@@ -43,7 +43,7 @@ export function Tile({ kind, title, icon: Icon, entertainment, actions, children
       <header className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           <Icon size={22} strokeWidth={2.25} aria-hidden="true" className="flex-none" />
-          <h2 id={headingId} className="text-xl font-extrabold tracking-tight">
+          <h2 id={headingId} className="text-xl font-extrabold tracking-tight first-letter:uppercase">
             {title}
           </h2>
           {entertainment ? <span className="chip">{t.common.entertainment}</span> : null}

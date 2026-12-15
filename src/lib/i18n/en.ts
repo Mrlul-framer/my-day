@@ -190,6 +190,16 @@ export const en = {
     drawnAt: (date: string, time: string) => `Your card for ${date}, drawn at ${time}.`,
     note: "For fun only. One card per day: the card you pick is saved for that date, so reloading or coming back shows the same one. Select another date to draw a new card.",
   },
+  picker: {
+    chooseDate: "Choose date",
+    chooseMonth: "Choose month",
+    chooseYear: "Choose year",
+    prevYear: "Previous year",
+    nextYear: "Next year",
+    prevYears: "Previous years",
+    nextYears: "Next years",
+    today: "Today",
+  },
   dice: {
     title: "Dice",
     sides: "Number of sides",
@@ -198,6 +208,10 @@ export const en = {
     last: "Last rolls",
     noRolls: "No rolls yet.",
     rolled: (sides: number, result: number) => `Rolled d${sides}: ${result}`,
+    maxRoll: "Maximum roll!",
+    nearMax: "Almost the maximum!",
+    rolledMax: (sides: number, result: number) => `Maximum on d${sides}: ${result}!`,
+    rolledNear: (sides: number, result: number) => `So close on d${sides}: ${result}`,
     note: "For fun only. Roll as often as you like. The result appears only after you press the button, and the last 10 rolls are kept in this browser.",
   },
 };

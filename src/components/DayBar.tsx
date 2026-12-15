@@ -2,10 +2,10 @@
 
 import { format } from "date-fns";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useId } from "react";
-import { isValidDayKey, parseDayKey, shiftDay } from "@/lib/dayKey";
+import { parseDayKey, shiftDay } from "@/lib/dayKey";
 import type { DayKey } from "@/lib/types";
 import { useI18n } from "@/lib/useI18n";
+import { DatePicker } from "./DatePicker";
 
 type Props = {
   day: DayKey;
@@ -15,7 +15,6 @@ type Props = {
 
 export function DayBar({ day, today, onChange }: Props) {
   const { t, locale } = useI18n();
-  const inputId = useId();
   const date = parseDayKey(day);
   const relative = day === today ? t.day.relToday : day < today ? t.day.relPast : t.day.relFuture;
 
@@ -30,18 +29,7 @@ export function DayBar({ day, today, onChange }: Props) {
         </p>
         <p className="text-sm font-medium opacity-70">{relative}</p>
       </div>
-      <label htmlFor={inputId} className="sr-only">
-        {t.day.pick}
-      </label>
-      <input
-        id={inputId}
-        type="date"
-        value={day}
-        className="input !w-auto"
-        onChange={(event) => {
-          if (isValidDayKey(event.target.value)) onChange(event.target.value);
-        }}
-      />
+      <DatePicker variant="icon" align="right" showToday label={t.day.pick} value={day} onChange={onChange} />
       <button type="button" className="btn !px-3" aria-label={t.day.next} onClick={() => onChange(shiftDay(day, 1))}>
         <ChevronRight size={18} aria-hidden="true" />
       </button>

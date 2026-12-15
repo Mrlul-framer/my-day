@@ -3,12 +3,20 @@
 :root {
   --page: #e8ebf4;
   --page-ink: #14172b;
+  --t-bg: var(--page);
+  --t-fg: var(--page-ink);
+  --t-accent: #2d5bff;
+  --t-on-accent: #ffffff;
+  --t-scheme: light;
   color-scheme: light;
 }
 
 [data-theme="dark"] {
   --page: #0d0f1a;
   --page-ink: #ecedf8;
+  --t-accent: #8ea2ff;
+  --t-on-accent: #0d0f1a;
+  --t-scheme: dark;
   color-scheme: dark;
 }
 
@@ -283,8 +291,48 @@ button.chip:hover {
   border: 0;
   cursor: pointer;
 }
-.cal-day:hover {
+.cal-day:hover:not(:disabled) {
   background: color-mix(in srgb, var(--t-fg) 10%, transparent);
+}
+.cal-day:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+.cal-dots {
+  position: absolute;
+  bottom: 5px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  height: 6px;
+  pointer-events: none;
+}
+.picker-cell {
+  display: grid;
+  place-items: center;
+  padding: 0.9rem 0;
+  border-radius: 0.9rem;
+  font-weight: 600;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  cursor: pointer;
+}
+.picker-cell:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--t-fg) 10%, transparent);
+}
+.picker-cell[aria-current="date"] {
+  box-shadow: inset 0 0 0 2px var(--t-accent);
+}
+.picker-cell[aria-pressed="true"] {
+  background: var(--t-accent);
+  color: var(--t-on-accent);
+}
+.picker-cell:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
 }
 .cal-day[data-outside="true"] {
   opacity: 0.38;
@@ -362,6 +410,45 @@ button.chip:hover {
   animation: tumble 0.5s ease both;
 }
 
+.die-max {
+  border-color: #ffffff;
+  background: color-mix(in srgb, #ffffff 45%, transparent);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, #ffffff 80%, transparent),
+    0 0 30px color-mix(in srgb, #ffffff 90%, transparent);
+  animation: glow 1s ease-in-out 3;
+}
+.die-near {
+  background: color-mix(in srgb, #ffffff 22%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, #ffffff 60%, transparent);
+  animation: glow-soft 1s ease-in-out 2;
+}
+
+.confetti {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--c);
+  opacity: 0;
+  animation: burst 1s ease-out var(--delay) both;
+}
+
+.win-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 800;
+  background: var(--t-accent);
+  color: var(--t-on-accent);
+  animation: badge-pop 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
 .vote {
   display: inline-flex;
   align-items: center;
@@ -425,6 +512,55 @@ button.chip:hover {
   }
   100% {
     transform: rotate(0) scale(1);
+  }
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 3px color-mix(in srgb, #ffffff 70%, transparent),
+      0 0 12px color-mix(in srgb, #ffffff 60%, transparent);
+  }
+  50% {
+    box-shadow:
+      0 0 0 8px color-mix(in srgb, #ffffff 85%, transparent),
+      0 0 44px color-mix(in srgb, #ffffff 100%, transparent);
+  }
+}
+
+@keyframes glow-soft {
+  0%,
+  100% {
+    box-shadow: 0 0 0 2px color-mix(in srgb, #ffffff 50%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, #ffffff 70%, transparent);
+  }
+}
+
+@keyframes burst {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--rot)) scale(1);
+  }
+}
+
+@keyframes badge-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 
