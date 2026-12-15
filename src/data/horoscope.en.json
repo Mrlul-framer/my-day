@@ -1,0 +1,62 @@
+{
+  "openings": {
+    "fire": [
+      "Your energy runs ahead of the clock today.",
+      "A bold idea wants to be tried before lunch.",
+      "Momentum is on your side from the first hour.",
+      "You feel like starting something new."
+    ],
+    "earth": [
+      "Steady progress beats big gestures today.",
+      "Practical choices pay off before the day ends.",
+      "A calm routine gives you more than you expect.",
+      "Small details hold the answer you need."
+    ],
+    "air": [
+      "Conversations bring a useful surprise today.",
+      "Your mind jumps between ideas, and one of them sticks.",
+      "A message you send today opens a door.",
+      "Curiosity leads you somewhere new."
+    ],
+    "water": [
+      "Your intuition is louder than usual today.",
+      "A quiet moment shows you what you really want.",
+      "Old feelings return and ask for a kind look.",
+      "You read the mood of a room before anyone speaks."
+    ]
+  },
+  "middles": [
+    "Pick one task and finish it before taking on another.",
+    "Someone close to you needs a short, honest answer.",
+    "Money matters go better if you wait for the second offer.",
+    "A plan you postponed fits well into this afternoon.",
+    "Take the longer way home and notice what changes.",
+    "A small purchase turns out more useful than planned.",
+    "An old contact is worth a friendly message.",
+    "Rest counts as progress today."
+  ],
+  "closings": [
+    "Evening favors simple food and an early night.",
+    "Keep your phone away for one hour and see what happens.",
+    "Say yes to the invitation you were unsure about.",
+    "Write down one thing you are grateful for before bed.",
+    "A short walk clears up the last open question.",
+    "Do not argue about things you cannot change today.",
+    "Tidy one drawer and your head feels lighter.",
+    "End the day with music you already love."
+  ],
+  "intentions": [
+    "I do the next small step and let the rest wait.",
+    "I speak kindly to myself when plans change.",
+    "I finish what I start today.",
+    "I notice what is already going well.",
+    "I choose focus over speed.",
+    "I take one real break without guilt.",
+    "I ask for help when it saves time.",
+    "I leave room for something unplanned.",
+    "I keep my promises to myself today.",
+    "I move my body before I open the news."
+  ],
+  "colors": ["Indigo", "Saffron", "Teal", "Coral", "Moss green", "Plum", "Sky blue", "Amber"],
+  "moods": ["Focused", "Playful", "Calm", "Ambitious", "Thoughtful", "Social"]
+}
